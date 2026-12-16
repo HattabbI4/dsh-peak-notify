@@ -11,17 +11,23 @@ data/plugins/HattabbI4__dsh-peak-notify.yml
 Его содержимое лежит рядом: [`HattabbI4__dsh-peak-notify.yml`](HattabbI4__dsh-peak-notify.yml).
 PR в реестр пока **не открыт** — это решение пользователя.
 
-## Что должно быть готово до PR
+## Что уже готово
 
-- [ ] Репозиторий `HattabbI4/dsh-peak-notify` публичный, в нём есть тема `dsh-plugin`.
-- [ ] Репозиторий старше 1 суток: создан `2026-12-16T21:19:53Z`,
-      порог `2026-12-17T21:19:53Z` (это проверяет CI реестра автоматически;
-      до порога PR можно открыть, проверка перезапустится сама).
-- [ ] Пакет `dsh-peak-notify@1.1.0` опубликован в npm, в его `package.json`
-      поле `repository` указывает на `HattabbI4/dsh-peak-notify`.
-- [ ] `package.json` объявляет `dsh.bundle` (есть) и `cordis.patch.yml` лежит в корне (есть).
-- [ ] `screenshots.json` лежит в корне репозитория (есть).
-- [ ] Ветка `main` запушена, тег `v1.1.0` и GitHub Release с `dsh-peak-notify.tgz` созданы.
+- [x] Репозиторий `HattabbI4/dsh-peak-notify` публичный, в нём есть тема `dsh-plugin`.
+- [x] `package.json` объявляет `dsh.bundle`, `cordis.patch.yml` лежит в корне.
+- [x] `screenshots.json` лежит в корне репозитория.
+- [x] Ветка `main` запушена; тег `v1.1.0` и GitHub Release с `dsh-peak-notify.tgz` созданы.
+- [x] `dsh-peak-notify@1.1.0` опубликован в npm и является `latest`; поле `repository`
+      указывает на `HattabbI4/dsh-peak-notify`.
+- [x] Установка проверена в чистом профиле DSH 0.3.0-rc.3 тремя путями: npm,
+      `github:HattabbI4/dsh-peak-notify` и tarball из GitHub Release.
+
+## Что осталось до PR
+
+- [ ] Репозиторий должен быть старше 1 суток: создан `2026-12-16T21:19:53Z`,
+      порог `2026-12-17T21:19:53Z`. Это проверяет CI реестра автоматически; PR можно
+      открыть и раньше — проверка перезапустится сама, когда порог пройдёт.
+- [ ] Открыть PR (по решению пользователя — пока не открыт).
 
 ## Заголовок PR
 
