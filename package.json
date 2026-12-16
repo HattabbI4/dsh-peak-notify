@@ -1,6 +1,6 @@
 {
   "name": "dsh-peak-notify",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Localized DeepSeek peak-hours guard: warns, postpones, resumes and explains itself in English and Russian.",
   "license": "MIT",
   "author": "HattabbI4",
