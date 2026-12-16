@@ -9,6 +9,7 @@ data/plugins/HattabbI4__dsh-peak-notify.yml
 ```
 
 Его содержимое лежит рядом: [`HattabbI4__dsh-peak-notify.yml`](HattabbI4__dsh-peak-notify.yml).
+Готовый текст PR: [`PR_BODY.md`](PR_BODY.md).
 PR в реестр пока **не открыт** — это решение пользователя.
 
 ## Что уже готово
@@ -16,17 +17,19 @@ PR в реестр пока **не открыт** — это решение по
 - [x] Репозиторий `HattabbI4/dsh-peak-notify` публичный, в нём есть тема `dsh-plugin`.
 - [x] `package.json` объявляет `dsh.bundle`, `cordis.patch.yml` лежит в корне.
 - [x] `screenshots.json` лежит в корне репозитория.
-- [x] Ветка `main` запушена; тег `v1.1.0` и GitHub Release с `dsh-peak-notify.tgz` созданы.
-- [x] `dsh-peak-notify@1.1.0` опубликован в npm и является `latest`; поле `repository`
-      указывает на `HattabbI4/dsh-peak-notify`.
+- [x] `dsh-peak-notify@1.1.1` — `latest` в npm, опубликован из GitHub Actions с provenance;
+      поле `repository` указывает на `HattabbI4/dsh-peak-notify`.
+- [x] Тег `v1.1.1` и GitHub Release с `dsh-peak-notify.tgz` созданы; tarball совпадает с npm-пакетом.
+- [x] Trusted Publishing для workflow `publish.yml` настроен и подтверждён успешной публикацией 1.1.1.
 - [x] Установка проверена в чистом профиле DSH 0.3.0-rc.3 тремя путями: npm,
       `github:HattabbI4/dsh-peak-notify` и tarball из GitHub Release.
 
 ## Что осталось до PR
 
 - [ ] Репозиторий должен быть старше 1 суток: создан `2026-12-16T21:19:53Z`,
-      порог `2026-12-17T21:19:53Z`. Это проверяет CI реестра автоматически; PR можно
-      открыть и раньше — проверка перезапустится сама, когда порог пройдёт.
+      порог `2026-12-17T21:19:53Z` (2026-12-18 02:19:53 по Екатеринбургу).
+      Это проверяет CI реестра автоматически; PR можно открыть и раньше —
+      проверка перезапустится сама, когда порог пройдёт.
 - [ ] Открыть PR (по решению пользователя — пока не открыт).
 
 ## Заголовок PR
@@ -35,35 +38,23 @@ PR в реестр пока **не открыт** — это решение по
 Add HattabbI4/dsh-peak-notify
 ```
 
-## Текст PR
-
-```markdown
-Adds one entry: `data/plugins/HattabbI4__dsh-peak-notify.yml`.
-
-**Plugin:** [HattabbI4/dsh-peak-notify](https://github.com/HattabbI4/dsh-peak-notify) —
-DeepSeek Harness plugin that warns before a user request runs during DeepSeek peak
-hours and can postpone it until the peak ends, resume it automatically, or stop it.
-Settings cover the schedule, Chinese public holidays, display time zone, warnings,
-and post-peak behavior. The UI is English and Russian.
-
-- `dsh.bundle` is declared in `package.json`; the plugin has no runtime dependencies
-  and no build scripts, so source installs need no build approval.
-- Published on npm as [`dsh-peak-notify`](https://www.npmjs.com/package/dsh-peak-notify);
-  its `repository` field points back to this repository.
-- Screenshots are declared in the repository's `screenshots.json`.
-- Category: `notify`.
-
-The repository was created on 2026-12-16, so the one-day age gate may need its
-automatic re-run after 2026-12-17T21:19:53Z.
-```
-
 ## Как открыть PR позже
 
 1. Форкнуть реестр и создать ветку, например `add-HattabbI4-dsh-peak-notify`.
 2. Положить `HattabbI4__dsh-peak-notify.yml` в `data/plugins/` (README реестра
    генерируются автоматически — их править не нужно).
-3. Открыть PR с заголовком и текстом выше.
+3. Открыть PR с заголовком выше и текстом из [`PR_BODY.md`](PR_BODY.md).
 4. Дождаться зелёного CI и ревью; после merge плагин появляется в dshmarket
    обычно в течение суток.
 
-Или просто попросить агента открыть PR, когда репозиторий и npm-пакет будут готовы.
+Пример команд (выполнять из корня репозитория, когда решите открыть PR):
+
+```powershell
+gh repo fork awesome-dsh-plugin/awesome-dsh-plugin --clone=false --remote=false
+$branch = 'add-HattabbI4-dsh-peak-notify'
+$content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((Get-Content docs/dshmarket/HattabbI4__dsh-peak-notify.yml -Raw)))
+gh api repos/HattabbI4/awesome-dsh-plugin/contents/data/plugins/HattabbI4__dsh-peak-notify.yml -X PUT -f message='Add HattabbI4/dsh-peak-notify' -f content=$content -f branch=$branch
+gh pr create --repo awesome-dsh-plugin/awesome-dsh-plugin --head "HattabbI4:$branch" --title 'Add HattabbI4/dsh-peak-notify' --body-file docs/dshmarket/PR_BODY.md
+```
+
+Или просто попросить агента открыть PR, когда репозиторий и npm-пакет готовы.
