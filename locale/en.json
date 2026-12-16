@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DeepSeek peak hours",
+    "description": "Warns before running a request during DeepSeek peak hours and offers Postpone or Continue. A postponed request can resume automatically after the peak or wait for your confirmation; warnings can be skipped for the current peak or turned off. Peak hours are refreshed from the pricing page at startup, and every preference is in Settings → Peak hours. The plugin follows the DSH interface language and adds no model requests of its own.",
+    "detail": "README.md"
+  }
+}
