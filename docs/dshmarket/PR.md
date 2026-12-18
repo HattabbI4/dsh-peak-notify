@@ -10,7 +10,10 @@ data/plugins/HattabbI4__dsh-peak-notify.yml
 
 Его содержимое лежит рядом: [`HattabbI4__dsh-peak-notify.yml`](HattabbI4__dsh-peak-notify.yml).
 Готовый текст PR: [`PR_BODY.md`](PR_BODY.md).
-PR в реестр пока **не открыт** — это решение пользователя.
+
+**PR открыт:** https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24479
+(ветка `HattabbI4:add-HattabbI4-dsh-peak-notify`, один добавленный файл
+`data/plugins/HattabbI4__dsh-peak-notify.yml`).
 
 ## Что уже готово
 
@@ -24,13 +27,18 @@ PR в реестр пока **не открыт** — это решение по
 - [x] Установка проверена в чистом профиле DSH 0.3.0-rc.3 тремя путями: npm,
       `github:HattabbI4/dsh-peak-notify` и tarball из GitHub Release.
 
-## Что осталось до PR
+- [x] Репозиторий старше 1 суток: создан `2026-12-16T21:19:53Z`, порог
+      `2026-12-17T21:19:53Z` (2026-12-18 02:19:53 по Екатеринбургу) пройден.
+- [x] PR открыт: https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/24479
 
-- [ ] Репозиторий должен быть старше 1 суток: создан `2026-12-16T21:19:53Z`,
-      порог `2026-12-17T21:19:53Z` (2026-12-18 02:19:53 по Екатеринбургу).
-      Это проверяет CI реестра автоматически; PR можно открыть и раньше —
-      проверка перезапустится сама, когда порог пройдёт.
-- [ ] Открыть PR (по решению пользователя — пока не открыт).
+## Что дальше
+
+- Дождаться зелёного CI и ревью мейнтейнера; после merge плагин появляется в
+  dshmarket обычно в течение суток (сайт и market подхватывают запись из реестра
+  автоматически).
+- Если ревьюер попросит правки — пушить их в ветку
+  `HattabbI4:add-HattabbI4-dsh-peak-notify` форка `HattabbI4/awesome-dsh-plugin`
+  или написать комментарий в PR.
 
 ## Заголовок PR
 
@@ -38,16 +46,9 @@ PR в реестр пока **не открыт** — это решение по
 Add HattabbI4/dsh-peak-notify
 ```
 
-## Как открыть PR позже
+## Как был открыт PR
 
-1. Форкнуть реестр и создать ветку, например `add-HattabbI4-dsh-peak-notify`.
-2. Положить `HattabbI4__dsh-peak-notify.yml` в `data/plugins/` (README реестра
-   генерируются автоматически — их править не нужно).
-3. Открыть PR с заголовком выше и текстом из [`PR_BODY.md`](PR_BODY.md).
-4. Дождаться зелёного CI и ревью; после merge плагин появляется в dshmarket
-   обычно в течение суток.
-
-Пример команд (выполнять из корня репозитория, когда решите открыть PR):
+Пример команд для повторной подачи (из корня репозитория):
 
 ```powershell
 gh repo fork awesome-dsh-plugin/awesome-dsh-plugin --clone=false --remote=false
@@ -57,4 +58,5 @@ gh api repos/HattabbI4/awesome-dsh-plugin/contents/data/plugins/HattabbI4__dsh-p
 gh pr create --repo awesome-dsh-plugin/awesome-dsh-plugin --head "HattabbI4:$branch" --title 'Add HattabbI4/dsh-peak-notify' --body-file docs/dshmarket/PR_BODY.md
 ```
 
-Или просто попросить агента открыть PR, когда репозиторий и npm-пакет готовы.
+Сейчас PR уже создан; эти команды приведены для истории и на случай повторной
+подачи.
